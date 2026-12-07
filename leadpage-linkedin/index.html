@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mentoria LinkedIn — Reposicionamento Profissional em 20 Dias</title>
-<meta name="description" content="Transforme seu LinkedIn em uma máquina de oportunidades. Jornada guiada de 20 dias para reposicionamento, autoridade e conexões estratégicas.">
+<title>Parabéns pela sua compra! — Oferta Exclusiva</title>
+<meta name="description" content="Sua compra foi confirmada. Aproveite uma oferta exclusiva de Pós-Graduação com condição especial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,9 +14,9 @@
   --primary-50: #CB4E00;
   --primary-95: #FFDFCC;
   --primary-99: #FFEFE6;
-  --secondary-60: #0A66C2;
-  --secondary-50: #004182;
-  --secondary-95: #E8F4FD;
+  --secondary-60: #6366F1;
+  --secondary-50: #4F46E5;
+  --secondary-95: #EEF2FF;
   --neutral-5: #141416;
   --neutral-15: #262626;
   --neutral-20: #404043;
@@ -32,8 +32,8 @@
   --success-95: #EAFAED;
   --surface-page: #F9F9F9;
   --surface-container: #FFFFFF;
-  --linkedin-blue: #0A66C2;
-  --linkedin-dark: #004182;
+  --gold: #D4AF37;
+  --gold-dark: #B8960C;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -59,7 +59,7 @@ body {
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 }
 .logo {
   display: flex;
@@ -71,22 +71,11 @@ body {
   text-decoration: none;
 }
 .logo svg { width: 32px; height: 32px; }
-.header-cta {
-  background: var(--primary-60);
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.2s;
-}
-.header-cta:hover { background: var(--primary-50); }
 
-/* ─── Hero Section ─── */
+/* ─── Thank You Hero ─── */
 .hero {
-  background: linear-gradient(135deg, var(--linkedin-blue) 0%, var(--linkedin-dark) 100%);
-  padding: 80px 24px;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  padding: 60px 24px;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -98,338 +87,287 @@ body {
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
-  animation: pulse 15s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
 }
 .hero-content {
-  max-width: 800px;
+  max-width: 700px;
   margin: 0 auto;
   position: relative;
   z-index: 1;
 }
-.hero-badge {
-  display: inline-flex;
+.hero-icon {
+  width: 80px;
+  height: 80px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(255,255,255,0.15);
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 24px;
-  backdrop-filter: blur(10px);
+  justify-content: center;
+  margin: 0 auto 24px;
+  animation: pulse-icon 2s ease-in-out infinite;
 }
-.hero-badge svg { width: 20px; height: 20px; }
+@keyframes pulse-icon {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(255,255,255,0); }
+}
+.hero-icon svg {
+  width: 40px;
+  height: 40px;
+  color: #fff;
+}
 .hero h1 {
-  font-size: clamp(32px, 5vw, 52px);
+  font-size: clamp(28px, 4vw, 40px);
   font-weight: 800;
   color: #fff;
-  line-height: 1.15;
-  margin-bottom: 20px;
-}
-.hero h1 span {
-  color: var(--primary-95);
+  line-height: 1.2;
+  margin-bottom: 12px;
 }
 .hero-sub {
   font-size: 18px;
-  color: rgba(255,255,255,0.85);
-  max-width: 600px;
-  margin: 0 auto 32px;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 8px;
 }
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--primary-60);
-  color: #fff;
-  padding: 16px 32px;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.2s;
-  box-shadow: 0 4px 20px rgba(254,97,0,0.4);
-}
-.hero-cta:hover {
-  background: var(--primary-50);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(254,97,0,0.5);
-}
-.hero-cta svg { width: 20px; height: 20px; }
-.hero-stats {
-  display: flex;
-  justify-content: center;
-  gap: 48px;
-  margin-top: 48px;
-  flex-wrap: wrap;
-}
-.stat {
-  text-align: center;
-}
-.stat-value {
-  font-size: 36px;
-  font-weight: 800;
-  color: #fff;
-}
-.stat-label {
+.hero-detail {
   font-size: 14px;
   color: rgba(255,255,255,0.7);
-  margin-top: 4px;
 }
 
-/* ─── Problem Section ─── */
-.problem {
+/* ─── Exclusive Offer Banner ─── */
+.offer-banner {
+  background: linear-gradient(90deg, var(--neutral-5) 0%, #1a1a2e 100%);
+  padding: 20px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.offer-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M20 0L40 20L20 40L0 20z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.offer-banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.offer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: #000;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.offer-badge svg { width: 16px; height: 16px; }
+.offer-title {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.offer-title span { color: var(--gold); }
+.offer-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 14px;
+}
+.offer-timer svg { width: 18px; height: 18px; color: var(--primary-60); }
+.timer-value {
+  font-weight: 700;
+  color: var(--primary-60);
+  font-size: 16px;
+}
+
+/* ─── Main Offer Section ─── */
+.main-offer {
   padding: 80px 24px;
   background: var(--surface-container);
 }
 .section-inner {
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
 }
+.offer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .offer-grid { grid-template-columns: 1fr; }
+}
+.offer-left {}
 .section-label {
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  color: var(--primary-60);
+  color: var(--secondary-60);
   margin-bottom: 12px;
 }
 .section-title {
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: clamp(28px, 4vw, 38px);
   font-weight: 800;
   color: var(--neutral-15);
   line-height: 1.2;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
-.problem-list {
+.offer-description {
+  font-size: 16px;
+  color: var(--neutral-30);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+.course-highlights {
   display: grid;
-  gap: 20px;
-  margin-top: 40px;
+  gap: 16px;
 }
-.problem-item {
+.highlight-item {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: 14px;
   background: var(--neutral-99);
-  padding: 24px;
+  padding: 20px;
   border-radius: 12px;
-  border-left: 4px solid var(--neutral-85);
+  border-left: 4px solid var(--secondary-60);
 }
-.problem-icon {
-  width: 48px;
-  height: 48px;
-  background: var(--neutral-90);
-  border-radius: 12px;
+.highlight-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--secondary-95);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
   flex-shrink: 0;
 }
-.problem-text h3 {
-  font-size: 16px;
+.highlight-icon svg {
+  width: 22px;
+  height: 22px;
+  color: var(--secondary-60);
+}
+.highlight-text h3 {
+  font-size: 15px;
   font-weight: 700;
   color: var(--neutral-15);
   margin-bottom: 4px;
 }
-.problem-text p {
-  font-size: 14px;
+.highlight-text p {
+  font-size: 13px;
   color: var(--neutral-40);
 }
 
-/* ─── Solution Section ─── */
-.solution {
-  padding: 80px 24px;
-  background: linear-gradient(180deg, var(--surface-page) 0%, var(--secondary-95) 100%);
-}
-.solution-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  margin-top: 48px;
-}
-.solution-card {
-  background: var(--surface-container);
-  border: 1px solid var(--neutral-90);
-  border-radius: 16px;
-  padding: 32px;
-  transition: all 0.3s;
-}
-.solution-card:hover {
-  border-color: var(--linkedin-blue);
-  box-shadow: 0 8px 32px rgba(10,102,194,0.12);
-  transform: translateY(-4px);
-}
-.solution-icon {
-  width: 56px;
-  height: 56px;
-  background: var(--secondary-95);
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-.solution-icon svg {
-  width: 28px;
-  height: 28px;
-  color: var(--linkedin-blue);
-}
-.solution-card h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--neutral-15);
-  margin-bottom: 8px;
-}
-.solution-card p {
-  font-size: 14px;
-  color: var(--neutral-40);
-  line-height: 1.6;
-}
-
-/* ─── Journey Section ─── */
-.journey {
-  padding: 80px 24px;
-  background: var(--surface-container);
-}
-.journey-timeline {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 24px;
-  margin-top: 48px;
-}
-.journey-week {
-  background: var(--neutral-99);
-  border-radius: 16px;
-  padding: 28px;
-  border: 2px solid transparent;
-  transition: all 0.3s;
-}
-.journey-week:hover {
-  border-color: var(--primary-60);
-  background: var(--primary-99);
-}
-.week-number {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--primary-60);
-  margin-bottom: 12px;
-}
-.week-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--neutral-15);
-  margin-bottom: 12px;
-}
-.week-items {
-  list-style: none;
-}
-.week-items li {
-  font-size: 14px;
-  color: var(--neutral-30);
-  padding: 6px 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-.week-items li::before {
-  content: '✓';
-  color: var(--success-40);
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-/* ─── Benefits Section ─── */
-.benefits {
-  padding: 80px 24px;
-  background: var(--neutral-5);
-  color: #fff;
-}
-.benefits .section-label { color: var(--primary-95); }
-.benefits .section-title { color: #fff; }
-.benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 32px;
-  margin-top: 48px;
-}
-.benefit-item {
-  text-align: center;
-}
-.benefit-icon {
-  width: 72px;
-  height: 72px;
-  background: rgba(255,255,255,0.1);
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
-  font-size: 32px;
-}
-.benefit-item h3 {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-.benefit-item p {
-  font-size: 14px;
-  color: rgba(255,255,255,0.7);
-}
-
-/* ─── Pricing Section ─── */
-.pricing {
-  padding: 80px 24px;
-  background: var(--surface-page);
-}
+/* ─── Pricing Card (Right) ─── */
+.offer-right {}
 .pricing-card {
-  max-width: 480px;
-  margin: 48px auto 0;
   background: var(--surface-container);
-  border: 2px solid var(--primary-60);
+  border: 2px solid var(--secondary-60);
   border-radius: 24px;
-  padding: 40px;
-  text-align: center;
+  padding: 36px;
   position: relative;
-  box-shadow: 0 12px 48px rgba(254,97,0,0.15);
+  box-shadow: 0 12px 48px rgba(99,102,241,0.15);
 }
 .pricing-badge {
   position: absolute;
   top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--primary-60);
-  color: #fff;
-  padding: 6px 20px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: #000;
+  padding: 8px 24px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
 }
-.pricing-name {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--neutral-15);
-  margin-bottom: 8px;
+.pricing-course {
+  text-align: center;
   margin-top: 16px;
-}
-.pricing-desc {
-  font-size: 14px;
-  color: var(--neutral-40);
   margin-bottom: 24px;
 }
-.pricing-value {
+.pricing-course-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neutral-40);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.pricing-course-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--neutral-15);
+  line-height: 1.3;
+}
+.pricing-divider {
+  height: 1px;
+  background: var(--neutral-90);
+  margin: 24px 0;
+}
+.pricing-comparison {
+  background: var(--neutral-99);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+.price-row:not(:last-child) {
+  border-bottom: 1px dashed var(--neutral-90);
+}
+.price-label {
+  font-size: 14px;
+  color: var(--neutral-40);
+}
+.price-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--neutral-15);
+}
+.price-value.original {
+  text-decoration: line-through;
+  color: var(--neutral-50);
+}
+.price-value.discount {
+  color: #DC2626;
+  font-weight: 700;
+}
+.price-value.final {
+  font-size: 18px;
+  color: var(--success-40);
+  font-weight: 800;
+}
+.pricing-total {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.pricing-total-label {
+  font-size: 13px;
+  color: var(--neutral-40);
+  margin-bottom: 4px;
+}
+.pricing-total-value {
   display: flex;
   align-items: baseline;
   justify-content: center;
   gap: 4px;
-  margin-bottom: 8px;
 }
 .pricing-currency {
   font-size: 20px;
@@ -437,65 +375,49 @@ body {
   color: var(--neutral-30);
 }
 .pricing-amount {
-  font-size: 56px;
+  font-size: 52px;
   font-weight: 800;
   color: var(--neutral-15);
   line-height: 1;
 }
-.pricing-period {
+.pricing-installments {
   font-size: 14px;
   color: var(--neutral-40);
-  margin-bottom: 24px;
+  margin-top: 4px;
 }
-.pricing-original {
-  font-size: 16px;
-  color: var(--neutral-50);
-  text-decoration: line-through;
-  margin-bottom: 8px;
-}
-.pricing-features {
-  list-style: none;
-  text-align: left;
-  margin: 32px 0;
-  padding: 24px 0;
-  border-top: 1px solid var(--neutral-90);
-  border-bottom: 1px solid var(--neutral-90);
-}
-.pricing-features li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  font-size: 15px;
-  color: var(--neutral-20);
-}
-.pricing-features li svg {
-  width: 20px;
-  height: 20px;
+.pricing-savings {
+  background: var(--success-95);
   color: var(--success-40);
-  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 24px;
 }
 .pricing-cta {
   display: block;
-  background: var(--primary-60);
+  background: linear-gradient(135deg, var(--primary-60) 0%, var(--primary-50) 100%);
   color: #fff;
   padding: 18px 32px;
   border-radius: 12px;
   font-size: 16px;
   font-weight: 700;
   text-decoration: none;
+  text-align: center;
   transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(254,97,0,0.3);
 }
 .pricing-cta:hover {
-  background: var(--primary-50);
-  transform: scale(1.02);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(254,97,0,0.4);
 }
 .pricing-guarantee {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 16px;
   font-size: 13px;
   color: var(--neutral-40);
 }
@@ -503,6 +425,177 @@ body {
   width: 18px;
   height: 18px;
   color: var(--success-40);
+}
+.pricing-mec {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--neutral-50);
+  font-weight: 500;
+}
+.pricing-mec svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ─── Course Details Section ─── */
+.course-details {
+  padding: 80px 24px;
+  background: var(--neutral-99);
+}
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.detail-card {
+  background: var(--surface-container);
+  border: 1px solid var(--neutral-90);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.detail-card:hover {
+  border-color: var(--secondary-60);
+  box-shadow: 0 8px 32px rgba(99,102,241,0.1);
+  transform: translateY(-4px);
+}
+.detail-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--secondary-95);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+.detail-icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--secondary-60);
+}
+.detail-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--neutral-15);
+  margin-bottom: 8px;
+}
+.detail-card p {
+  font-size: 14px;
+  color: var(--neutral-40);
+  line-height: 1.6;
+}
+
+/* ─── Modules Section ─── */
+.modules {
+  padding: 80px 24px;
+  background: var(--surface-container);
+}
+.modules-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.module-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--neutral-99);
+  padding: 24px;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+.module-item:hover {
+  background: var(--secondary-95);
+}
+.module-number {
+  width: 40px;
+  height: 40px;
+  background: var(--secondary-60);
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.module-content h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--neutral-15);
+  margin-bottom: 4px;
+}
+.module-content p {
+  font-size: 13px;
+  color: var(--neutral-40);
+}
+
+/* ─── Testimonials ─── */
+.testimonials {
+  padding: 80px 24px;
+  background: var(--neutral-5);
+  color: #fff;
+}
+.testimonials .section-label { color: var(--gold); }
+.testimonials .section-title { color: #fff; }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 28px;
+}
+.testimonial-stars {
+  color: var(--gold);
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.testimonial-text {
+  font-size: 15px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  background: var(--secondary-60);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+.testimonial-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+.testimonial-info p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
 }
 
 /* ─── FAQ Section ─── */
@@ -532,7 +625,7 @@ body {
   text-align: left;
   font-family: inherit;
 }
-.faq-question:hover { color: var(--primary-60); }
+.faq-question:hover { color: var(--secondary-60); }
 .faq-question svg {
   width: 20px;
   height: 20px;
@@ -542,7 +635,7 @@ body {
 }
 .faq-item.open .faq-question svg {
   transform: rotate(180deg);
-  color: var(--primary-60);
+  color: var(--secondary-60);
 }
 .faq-answer {
   max-height: 0;
@@ -561,8 +654,8 @@ body {
 
 /* ─── Final CTA Section ─── */
 .final-cta {
-  padding: 100px 24px;
-  background: linear-gradient(135deg, var(--primary-60) 0%, var(--primary-50) 100%);
+  padding: 80px 24px;
+  background: linear-gradient(135deg, var(--secondary-60) 0%, var(--secondary-50) 100%);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -583,14 +676,14 @@ body {
   z-index: 1;
 }
 .final-cta h2 {
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: clamp(24px, 4vw, 36px);
   font-weight: 800;
   color: #fff;
   line-height: 1.2;
   margin-bottom: 16px;
 }
 .final-cta p {
-  font-size: 18px;
+  font-size: 16px;
   color: rgba(255,255,255,0.9);
   margin-bottom: 32px;
 }
@@ -599,7 +692,7 @@ body {
   align-items: center;
   gap: 10px;
   background: #fff;
-  color: var(--primary-60);
+  color: var(--secondary-60);
   padding: 18px 36px;
   border-radius: 12px;
   font-size: 17px;
@@ -613,6 +706,31 @@ body {
   box-shadow: 0 6px 24px rgba(0,0,0,0.3);
 }
 .final-cta-btn svg { width: 20px; height: 20px; }
+.final-cta-timer {
+  margin-top: 24px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+}
+.final-cta-timer span {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ─── Skip Link ─── */
+.skip-offer {
+  text-align: center;
+  padding: 32px 24px;
+  background: var(--neutral-99);
+}
+.skip-link {
+  font-size: 14px;
+  color: var(--neutral-40);
+  text-decoration: none;
+}
+.skip-link:hover {
+  color: var(--neutral-30);
+  text-decoration: underline;
+}
 
 /* ─── Footer ─── */
 .footer {
@@ -634,30 +752,14 @@ body {
   font-size: 13px;
   color: var(--neutral-50);
 }
-.footer-links {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-top: 16px;
-}
-.footer-links a {
-  font-size: 13px;
-  color: var(--neutral-50);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.footer-links a:hover { color: var(--primary-60); }
 
 /* ─── Responsive ─── */
 @media (max-width: 768px) {
-  .hero { padding: 60px 20px; }
-  .hero-stats { gap: 32px; }
-  .stat-value { font-size: 28px; }
-  .section-inner { padding: 0 4px; }
-  .journey-timeline { grid-template-columns: 1fr; }
+  .hero { padding: 48px 20px; }
+  .offer-grid { gap: 32px; }
   .pricing-card { padding: 28px; }
   .pricing-amount { font-size: 44px; }
-  .header-cta { display: none; }
+  .modules-list { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -670,270 +772,268 @@ body {
       <svg viewBox="0 0 40 40" fill="none"><path d="M8 12L20 28L32 12" stroke="#FE6100" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       voomp
     </a>
-    <a href="#comprar" class="header-cta">Quero Começar</a>
   </div>
 </header>
 
-<!-- Hero -->
+<!-- Thank You Hero -->
 <section class="hero">
   <div class="hero-content">
-    <div class="hero-badge">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-      Jornada Guiada de 20 Dias
+    <div class="hero-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
     </div>
-    <h1>Transforme seu LinkedIn em uma <span>máquina de oportunidades</span></h1>
-    <p class="hero-sub">Pare de postar sem estratégia. Um plano diário personalizado para construir autoridade, criar conexões relevantes e atrair as oportunidades certas.</p>
-    <a href="#comprar" class="hero-cta">
-      Começar Agora
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-value">20</div>
-        <div class="stat-label">Dias de jornada</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">6</div>
-        <div class="stat-label">Pilares trabalhados</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">∞</div>
-        <div class="stat-label">Acesso vitalício</div>
-      </div>
+    <h1>Parabéns! Sua compra foi confirmada 🎉</h1>
+    <p class="hero-sub">Você acaba de dar um passo importante na sua carreira.</p>
+    <p class="hero-detail">O acesso ao seu curso foi enviado para o seu e-mail.</p>
+  </div>
+</section>
+
+<!-- Exclusive Offer Banner -->
+<section class="offer-banner">
+  <div class="offer-banner-content">
+    <div class="offer-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+      Oferta Exclusiva para Você
+    </div>
+    <h2 class="offer-title">Transforme seu conhecimento em um <span>diploma reconhecido pelo MEC</span></h2>
+    <div class="offer-timer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Esta oferta expira em <span class="timer-value" id="timer">14:59</span> minutos
     </div>
   </div>
 </section>
 
-<!-- Problem -->
-<section class="problem">
+<!-- Main Offer -->
+<section class="main-offer">
   <div class="section-inner">
-    <div class="section-label">O Problema</div>
-    <h2 class="section-title">Você sabe que precisa estar no LinkedIn, mas...</h2>
-    <div class="problem-list">
-      <div class="problem-item">
-        <div class="problem-icon">🤷</div>
-        <div class="problem-text">
-          <h3>Não sabe o que publicar</h3>
-          <p>Fica olhando para a tela em branco, sem ideias de conteúdo que façam sentido para sua carreira.</p>
+    <div class="offer-grid">
+      <div class="offer-left">
+        <div class="section-label">Pós-Graduação</div>
+        <h2 class="section-title">MBA em Marketing Digital e Estratégias de Growth</h2>
+        <p class="offer-description">
+          Você já deu o primeiro passo investindo no seu desenvolvimento. Agora, leve sua carreira ao próximo nível com uma <strong>Pós-Graduação reconhecida pelo MEC</strong> que vai certificar sua expertise e abrir portas para posições de liderança.
+        </p>
+        <div class="course-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="highlight-text">
+              <h3>Diploma com Validade Nacional</h3>
+              <p>Certificado de Especialista reconhecido pelo MEC em todo o Brasil.</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div class="highlight-text">
+              <h3>12 Meses de Duração</h3>
+              <p>Formato 100% online, estude no seu ritmo, de qualquer lugar.</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="highlight-text">
+              <h3>Professores do Mercado</h3>
+              <p>Aprenda com profissionais que atuam em grandes empresas.</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <div class="highlight-text">
+              <h3>TCC Opcional</h3>
+              <p>Conclusão simplificada, foco no aprendizado prático.</p>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="problem-item">
-        <div class="problem-icon">👥</div>
-        <div class="problem-text">
-          <h3>Conexões sem propósito</h3>
-          <p>Aceita todo mundo, mas não sabe como iniciar conversas ou construir relacionamentos profissionais.</p>
-        </div>
-      </div>
-      <div class="problem-item">
-        <div class="problem-icon">🎭</div>
-        <div class="problem-text">
-          <h3>Medo de parecer artificial</h3>
-          <p>Não quer virar "coach de LinkedIn" nem parecer forçado tentando vender sua imagem.</p>
-        </div>
-      </div>
-      <div class="problem-item">
-        <div class="problem-icon">📉</div>
-        <div class="problem-text">
-          <h3>Perfil invisível</h3>
-          <p>Seu perfil existe, mas ninguém encontra. Recrutadores e oportunidades passam sem te ver.</p>
+
+      <div class="offer-right">
+        <div class="pricing-card">
+          <div class="pricing-badge">🔥 Desconto de Boas-Vindas</div>
+          <div class="pricing-course">
+            <div class="pricing-course-label">Pós-Graduação Lato Sensu</div>
+            <div class="pricing-course-name">MBA em Marketing Digital e Growth</div>
+          </div>
+          <div class="pricing-divider"></div>
+          <div class="pricing-comparison">
+            <div class="price-row">
+              <span class="price-label">Valor original</span>
+              <span class="price-value original">R$ 4.997</span>
+            </div>
+            <div class="price-row">
+              <span class="price-label">Desconto exclusivo</span>
+              <span class="price-value discount">- 70%</span>
+            </div>
+            <div class="price-row">
+              <span class="price-label">Você paga</span>
+              <span class="price-value final">R$ 1.497</span>
+            </div>
+          </div>
+          <div class="pricing-total">
+            <div class="pricing-total-label">Investimento total</div>
+            <div class="pricing-total-value">
+              <span class="pricing-currency">R$</span>
+              <span class="pricing-amount">1.497</span>
+            </div>
+            <div class="pricing-installments">ou 12x de R$ 149,42 sem juros</div>
+          </div>
+          <div class="pricing-savings">
+            💰 Economia de R$ 3.500 apenas hoje
+          </div>
+          <a href="#" class="pricing-cta">Sim! Quero Garantir Minha Vaga</a>
+          <div class="pricing-guarantee">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            7 dias de garantia incondicional
+          </div>
+          <div class="pricing-mec">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            Reconhecido pelo MEC
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Solution -->
-<section class="solution">
-  <div class="section-inner">
-    <div class="section-label">A Solução</div>
-    <h2 class="section-title">Uma inteligência que transforma seu objetivo em ações diárias</h2>
-    <div class="solution-grid">
-      <div class="solution-card">
-        <div class="solution-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        </div>
-        <h3>Diagnóstico Personalizado</h3>
-        <p>Entendemos seu cargo atual, área desejada, objetivos e competências para criar um plano que faz sentido para você.</p>
-      </div>
-      <div class="solution-card">
-        <div class="solution-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3>Ações Diárias Claras</h3>
-        <p>Todo dia você sabe exatamente o que fazer, por que isso ajuda no seu objetivo e como executar em poucos minutos.</p>
-      </div>
-      <div class="solution-card">
-        <div class="solution-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-        </div>
-        <h3>Networking Estratégico</h3>
-        <p>Sugestões de quem conhecer e qual contexto usar para iniciar conexões, evitando mensagens genéricas.</p>
-      </div>
-      <div class="solution-card">
-        <div class="solution-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        </div>
-        <h3>Copiloto de Conteúdo</h3>
-        <p>Transformamos suas experiências reais em posts e comentários no seu tom, sem inventar histórias.</p>
-      </div>
-      <div class="solution-card">
-        <div class="solution-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
-        </div>
-        <h3>Curadoria de Referências</h3>
-        <p>Sugerimos profissionais, empresas e conteúdos relevantes para sua área com explicação do porquê acompanhar.</p>
-      </div>
-      <div class="solution-card">
-        <div class="solution-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
-        </div>
-        <h3>Aprendizado Contínuo</h3>
-        <p>Usamos os sinais das suas ações para ajustar recomendações e evoluir junto com você.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Journey -->
-<section class="journey">
-  <div class="section-inner">
-    <div class="section-label">A Jornada</div>
-    <h2 class="section-title">20 dias para transformar seu posicionamento</h2>
-    <div class="journey-timeline">
-      <div class="journey-week">
-        <div class="week-number">Semana 1</div>
-        <div class="week-title">Fundação</div>
-        <ul class="week-items">
-          <li>Defina seu posicionamento</li>
-          <li>Ajuste título e Sobre</li>
-          <li>Escolha seus temas de autoridade</li>
-          <li>Encontre 10 referências</li>
-          <li>Siga empresas estratégicas</li>
-        </ul>
-      </div>
-      <div class="journey-week">
-        <div class="week-number">Semana 2</div>
-        <div class="week-title">Presença</div>
-        <ul class="week-items">
-          <li>Faça comentários úteis</li>
-          <li>Publique seu primeiro aprendizado</li>
-          <li>Mostre um problema que resolveu</li>
-          <li>Revise suas experiências</li>
-        </ul>
-      </div>
-      <div class="journey-week">
-        <div class="week-number">Semana 3</div>
-        <div class="week-title">Conexões</div>
-        <ul class="week-items">
-          <li>Reconecte-se com 5 pessoas</li>
-          <li>Crie conexões estratégicas</li>
-          <li>Compartilhe uma opinião</li>
-          <li>Analise uma vaga</li>
-          <li>Aprenda uma competência</li>
-        </ul>
-      </div>
-      <div class="journey-week">
-        <div class="week-number">Semana 4</div>
-        <div class="week-title">Autoridade</div>
-        <ul class="week-items">
-          <li>Publique um case completo</li>
-          <li>Interaja com recrutadores</li>
-          <li>Peça uma recomendação</li>
-          <li>Revise os sinais</li>
-          <li>Defina sua rotina contínua</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Benefits -->
-<section class="benefits">
-  <div class="section-inner">
-    <div class="section-label">Resultados</div>
-    <h2 class="section-title">O que você conquista em 20 dias</h2>
-    <div class="benefits-grid">
-      <div class="benefit-item">
-        <div class="benefit-icon">🎯</div>
-        <h3>Posicionamento Claro</h3>
-        <p>O mercado vai entender exatamente o que você faz e quais problemas resolve.</p>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-icon">🔍</div>
-        <h3>Visibilidade Aumentada</h3>
-        <p>Mais visitas no perfil, aparições em buscas e convites para conversas.</p>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-icon">🤝</div>
-        <h3>Rede Estratégica</h3>
-        <p>Conexões que fazem sentido para sua carreira, não apenas números.</p>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-icon">📝</div>
-        <h3>Conteúdo Autêntico</h3>
-        <p>Capacidade de produzir conteúdo relevante sem parecer forçado.</p>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-icon">💼</div>
-        <h3>Oportunidades Reais</h3>
-        <p>Contatos de recrutadores, convites e portas abertas para o próximo passo.</p>
-      </div>
-      <div class="benefit-item">
-        <div class="benefit-icon">🔄</div>
-        <h3>Sistema Sustentável</h3>
-        <p>Uma rotina que você consegue manter além dos 20 dias.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Pricing -->
-<section class="pricing" id="comprar">
+<!-- Course Details -->
+<section class="course-details">
   <div class="section-inner">
     <div style="text-align: center;">
-      <div class="section-label">Investimento</div>
-      <h2 class="section-title">Comece sua transformação agora</h2>
+      <div class="section-label">Formato do Curso</div>
+      <h2 class="section-title">Tudo que você precisa para se especializar</h2>
     </div>
-    <div class="pricing-card">
-      <div class="pricing-badge">🔥 Oferta de Lançamento</div>
-      <div class="pricing-name">Mentoria LinkedIn 20 Dias</div>
-      <div class="pricing-desc">Acesso completo à jornada guiada</div>
-      <div class="pricing-original">De R$ 497</div>
-      <div class="pricing-value">
-        <span class="pricing-currency">R$</span>
-        <span class="pricing-amount">197</span>
+    <div class="details-grid">
+      <div class="detail-card">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>100% Online</h3>
+        <p>Aulas gravadas disponíveis 24h. Assista quando e onde quiser, no seu ritmo.</p>
       </div>
-      <div class="pricing-period">ou 12x de R$ 19,42</div>
-      <ul class="pricing-features">
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-          Jornada completa de 20 dias
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-          Diagnóstico personalizado com IA
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-          Copiloto de conteúdo
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-          Curadoria de referências
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-          Templates de mensagens e posts
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-          Acesso vitalício
-        </li>
-      </ul>
-      <a href="#" class="pricing-cta">Quero Transformar Meu LinkedIn</a>
-      <div class="pricing-guarantee">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        7 dias de garantia incondicional
+      <div class="detail-card">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <h3>360 Horas</h3>
+        <p>Carga horária completa dividida em módulos práticos e objetivos.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        </div>
+        <h3>Suporte Dedicado</h3>
+        <p>Tutoria especializada para tirar suas dúvidas durante toda a jornada.</p>
+      </div>
+      <div class="detail-card">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        </div>
+        <h3>Material Completo</h3>
+        <p>E-books, cases reais, templates e ferramentas para aplicar no trabalho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modules -->
+<section class="modules">
+  <div class="section-inner">
+    <div style="text-align: center;">
+      <div class="section-label">Grade Curricular</div>
+      <h2 class="section-title">O que você vai aprender</h2>
+    </div>
+    <div class="modules-list">
+      <div class="module-item">
+        <div class="module-number">1</div>
+        <div class="module-content">
+          <h3>Fundamentos do Marketing Digital</h3>
+          <p>Estratégias, canais e métricas essenciais para o mercado atual.</p>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-number">2</div>
+        <div class="module-content">
+          <h3>Growth Hacking e Experimentação</h3>
+          <p>Metodologias ágeis para crescimento acelerado e sustentável.</p>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-number">3</div>
+        <div class="module-content">
+          <h3>Análise de Dados e Business Intelligence</h3>
+          <p>Tomada de decisão baseada em dados e dashboards estratégicos.</p>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-number">4</div>
+        <div class="module-content">
+          <h3>Gestão de Mídia e Performance</h3>
+          <p>Facebook Ads, Google Ads, programática e otimização de campanhas.</p>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-number">5</div>
+        <div class="module-content">
+          <h3>SEO e Inbound Marketing</h3>
+          <p>Atração orgânica, conteúdo estratégico e funis de conversão.</p>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-number">6</div>
+        <div class="module-content">
+          <h3>Liderança e Gestão de Equipes</h3>
+          <p>Habilidades para liderar times de marketing de alta performance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div style="text-align: center;">
+      <div class="section-label">Depoimentos</div>
+      <h2 class="section-title">Quem fez, aprova</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"A pós-graduação foi um divisor de águas na minha carreira. Em 6 meses consegui uma promoção para gerente de marketing. O investimento se pagou muito rápido."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RM</div>
+          <div class="testimonial-info">
+            <h4>Rodrigo Mendes</h4>
+            <p>Gerente de Marketing • São Paulo</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"O formato online foi perfeito para mim que trabalho em tempo integral. Consegui conciliar os estudos com a rotina e ainda aplicar o conteúdo no trabalho."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AS</div>
+          <div class="testimonial-info">
+            <h4>Amanda Santos</h4>
+            <p>Head de Growth • Curitiba</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Os professores são profissionais do mercado de verdade. Isso fez toda diferença para entender como aplicar a teoria na prática do dia a dia."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">FC</div>
+          <div class="testimonial-info">
+            <h4>Felipe Costa</h4>
+            <p>CMO • Belo Horizonte</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -949,56 +1049,47 @@ body {
     <div class="faq-list">
       <div class="faq-item">
         <button class="faq-question">
-          Preciso ter experiência com LinkedIn?
+          O diploma é reconhecido pelo MEC?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="faq-answer">
-          <p>Não. A jornada foi pensada para qualquer pessoa que queira usar o LinkedIn de forma estratégica, desde quem está começando até quem já usa mas não vê resultados.</p>
+          <p>Sim! O curso é oferecido por uma instituição credenciada pelo MEC. Ao concluir, você recebe um certificado de Especialista (Lato Sensu) com validade em todo o território nacional.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-question">
-          Quanto tempo preciso dedicar por dia?
+          Preciso fazer TCC?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="faq-answer">
-          <p>As ações diárias foram desenhadas para serem executadas em 15 a 30 minutos. Não exigimos horas de dedicação — o objetivo é criar uma rotina sustentável.</p>
+          <p>O TCC é opcional. Você pode concluir a pós-graduação apenas com as atividades dos módulos, sem necessidade de apresentar um trabalho final.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-question">
-          Funciona para qualquer área profissional?
+          Qual a carga horária e duração?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="faq-answer">
-          <p>Sim. A inteligência adapta as ações, referências e conteúdos para a área e o objetivo específico de cada pessoa. O diagnóstico inicial garante essa personalização.</p>
+          <p>O curso tem 360 horas de carga horária total, com duração de 12 meses. Você pode concluir em até 18 meses se precisar de mais tempo.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-question">
-          E se eu não conseguir seguir todos os dias?
+          Posso cancelar se não gostar?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="faq-answer">
-          <p>Sem problema. O acesso é vitalício e você pode fazer a jornada no seu ritmo. Pular um dia não zera seu progresso — a rotina se adapta à sua disponibilidade.</p>
+          <p>Sim! Você tem 7 dias de garantia incondicional. Se por qualquer motivo não gostar do curso, basta solicitar o reembolso integral.</p>
         </div>
       </div>
       <div class="faq-item">
         <button class="faq-question">
-          Vou receber conteúdos prontos para copiar?
+          Essa oferta é só para hoje?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="faq-answer">
-          <p>Não exatamente. A IA ajuda a transformar suas experiências reais em conteúdo, mas sempre pede contexto antes de sugerir. O resultado é autêntico, não genérico.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question">
-          Como funciona a garantia?
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p>Se nos primeiros 7 dias você perceber que o produto não é para você, basta solicitar o reembolso. Devolvemos 100% do valor sem questionamentos.</p>
+          <p>Sim, o desconto de 70% é uma condição exclusiva de boas-vindas oferecida apenas nesta página. Depois de sair, o valor volta ao preço normal de R$ 4.997.</p>
         </div>
       </div>
     </div>
@@ -1008,13 +1099,19 @@ body {
 <!-- Final CTA -->
 <section class="final-cta">
   <div class="final-cta-content">
-    <h2>Sua próxima oportunidade está esperando por você</h2>
-    <p>Em 20 dias, seu LinkedIn pode ser uma ferramenta poderosa de posicionamento profissional. Comece agora.</p>
-    <a href="#comprar" class="final-cta-btn">
-      Quero Começar Minha Jornada
+    <h2>Essa é a sua chance de ter um diploma que faz diferença</h2>
+    <p>Pós-Graduação reconhecida pelo MEC com 70% de desconto. Uma oportunidade única para quem acabou de investir no próprio futuro.</p>
+    <a href="#" class="final-cta-btn">
+      Garantir Minha Vaga com Desconto
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
+    <p class="final-cta-timer">⏰ Oferta expira em <span id="timer2">14:59</span> minutos</p>
   </div>
+</section>
+
+<!-- Skip Offer -->
+<section class="skip-offer">
+  <a href="#" class="skip-link">Não, obrigado. Quero apenas acessar minha compra →</a>
 </section>
 
 <!-- Footer -->
@@ -1024,11 +1121,6 @@ body {
     voomp
   </div>
   <p>© 2024 Voomp. Todos os direitos reservados.</p>
-  <div class="footer-links">
-    <a href="#">Termos de Uso</a>
-    <a href="#">Política de Privacidade</a>
-    <a href="#">Contato</a>
-  </div>
 </footer>
 
 <script>
@@ -1037,16 +1129,34 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   btn.addEventListener('click', () => {
     const item = btn.parentElement;
     const isOpen = item.classList.contains('open');
-    // Close all
     document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-    // Toggle current
     if (!isOpen) item.classList.add('open');
   });
 });
 
+// Countdown Timer
+let totalSeconds = 15 * 60; // 15 minutes
+
+function updateTimer() {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  const formatted = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  
+  document.getElementById('timer').textContent = formatted;
+  document.getElementById('timer2').textContent = formatted;
+  
+  if (totalSeconds > 0) {
+    totalSeconds--;
+    setTimeout(updateTimer, 1000);
+  }
+}
+
+updateTimer();
+
 // Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function(e) {
+    if (this.getAttribute('href') === '#') return;
     e.preventDefault();
     const target = document.querySelector(this.getAttribute('href'));
     if (target) {
