@@ -130,5 +130,17 @@ h1 {
   <a href="#" class="skip">Não, obrigado →</a>
 </div>
 
+<script>
+(function (w, d, s, t) {
+  if (w._voompUp) return;
+  w._voompUp = t;
+  var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s);
+  j.async = true;
+  j.src = "https://pay.voompcreators.com.br/assets/upsell.js?v=" + t;
+  f.parentNode.insertBefore(j, f);
+})(window, document, "script", Date.now());
+</script>
+
 </body>
 </html>
