@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentoria LinkedIn — Reposicionamento Profissional em 20 Dias</title>
+<meta name="description" content="Transforme seu LinkedIn em uma máquina de oportunidades. Jornada guiada de 20 dias para reposicionamento, autoridade e conexões estratégicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary-60: #FE6100;
+  --primary-50: #CB4E00;
+  --primary-95: #FFDFCC;
+  --primary-99: #FFEFE6;
+  --secondary-60: #0A66C2;
+  --secondary-50: #004182;
+  --secondary-95: #E8F4FD;
+  --neutral-5: #141416;
+  --neutral-15: #262626;
+  --neutral-20: #404043;
+  --neutral-30: #6E6E71;
+  --neutral-40: #878787;
+  --neutral-50: #909092;
+  --neutral-85: #CBCBCB;
+  --neutral-90: #E2E2E2;
+  --neutral-95: #ECECEC;
+  --neutral-99: #F9F9F9;
+  --neutral-100: #FFFFFF;
+  --success-40: #28A43D;
+  --success-95: #EAFAED;
+  --surface-page: #F9F9F9;
+  --surface-container: #FFFFFF;
+  --linkedin-blue: #0A66C2;
+  --linkedin-dark: #004182;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--surface-page);
+  color: var(--neutral-15);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ─── Header ─── */
+.header {
+  background: var(--surface-container);
+  border-bottom: 1px solid var(--neutral-95);
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--primary-60);
+  text-decoration: none;
+}
+.logo svg { width: 32px; height: 32px; }
+.header-cta {
+  background: var(--primary-60);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.header-cta:hover { background: var(--primary-50); }
+
+/* ─── Hero Section ─── */
+.hero {
+  background: linear-gradient(135deg, var(--linkedin-blue) 0%, var(--linkedin-dark) 100%);
+  padding: 80px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+  animation: pulse 15s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+}
+.hero-badge svg { width: 20px; height: 20px; }
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.hero h1 span {
+  color: var(--primary-95);
+}
+.hero-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.85);
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--primary-60);
+  color: #fff;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(254,97,0,0.4);
+}
+.hero-cta:hover {
+  background: var(--primary-50);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(254,97,0,0.5);
+}
+.hero-cta svg { width: 20px; height: 20px; }
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+.stat {
+  text-align: center;
+}
+.stat-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+}
+.stat-label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 4px;
+}
+
+/* ─── Problem Section ─── */
+.problem {
+  padding: 80px 24px;
+  background: var(--surface-container);
+}
+.section-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--primary-60);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  color: var(--neutral-15);
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+.problem-list {
+  display: grid;
+  gap: 20px;
+  margin-top: 40px;
+}
+.problem-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--neutral-99);
+  padding: 24px;
+  border-radius: 12px;
+  border-left: 4px solid var(--neutral-85);
+}
+.problem-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--neutral-90);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.problem-text h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--neutral-15);
+  margin-bottom: 4px;
+}
+.problem-text p {
+  font-size: 14px;
+  color: var(--neutral-40);
+}
+
+/* ─── Solution Section ─── */
+.solution {
+  padding: 80px 24px;
+  background: linear-gradient(180deg, var(--surface-page) 0%, var(--secondary-95) 100%);
+}
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.solution-card {
+  background: var(--surface-container);
+  border: 1px solid var(--neutral-90);
+  border-radius: 16px;
+  padding: 32px;
+  transition: all 0.3s;
+}
+.solution-card:hover {
+  border-color: var(--linkedin-blue);
+  box-shadow: 0 8px 32px rgba(10,102,194,0.12);
+  transform: translateY(-4px);
+}
+.solution-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--secondary-95);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.solution-icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--linkedin-blue);
+}
+.solution-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--neutral-15);
+  margin-bottom: 8px;
+}
+.solution-card p {
+  font-size: 14px;
+  color: var(--neutral-40);
+  line-height: 1.6;
+}
+
+/* ─── Journey Section ─── */
+.journey {
+  padding: 80px 24px;
+  background: var(--surface-container);
+}
+.journey-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.journey-week {
+  background: var(--neutral-99);
+  border-radius: 16px;
+  padding: 28px;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+}
+.journey-week:hover {
+  border-color: var(--primary-60);
+  background: var(--primary-99);
+}
+.week-number {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--primary-60);
+  margin-bottom: 12px;
+}
+.week-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--neutral-15);
+  margin-bottom: 12px;
+}
+.week-items {
+  list-style: none;
+}
+.week-items li {
+  font-size: 14px;
+  color: var(--neutral-30);
+  padding: 6px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.week-items li::before {
+  content: '✓';
+  color: var(--success-40);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ─── Benefits Section ─── */
+.benefits {
+  padding: 80px 24px;
+  background: var(--neutral-5);
+  color: #fff;
+}
+.benefits .section-label { color: var(--primary-95); }
+.benefits .section-title { color: #fff; }
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+.benefit-item {
+  text-align: center;
+}
+.benefit-icon {
+  width: 72px;
+  height: 72px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 32px;
+}
+.benefit-item h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.benefit-item p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ─── Pricing Section ─── */
+.pricing {
+  padding: 80px 24px;
+  background: var(--surface-page);
+}
+.pricing-card {
+  max-width: 480px;
+  margin: 48px auto 0;
+  background: var(--surface-container);
+  border: 2px solid var(--primary-60);
+  border-radius: 24px;
+  padding: 40px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 12px 48px rgba(254,97,0,0.15);
+}
+.pricing-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary-60);
+  color: #fff;
+  padding: 6px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pricing-name {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--neutral-15);
+  margin-bottom: 8px;
+  margin-top: 16px;
+}
+.pricing-desc {
+  font-size: 14px;
+  color: var(--neutral-40);
+  margin-bottom: 24px;
+}
+.pricing-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.pricing-currency {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--neutral-30);
+}
+.pricing-amount {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--neutral-15);
+  line-height: 1;
+}
+.pricing-period {
+  font-size: 14px;
+  color: var(--neutral-40);
+  margin-bottom: 24px;
+}
+.pricing-original {
+  font-size: 16px;
+  color: var(--neutral-50);
+  text-decoration: line-through;
+  margin-bottom: 8px;
+}
+.pricing-features {
+  list-style: none;
+  text-align: left;
+  margin: 32px 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--neutral-90);
+  border-bottom: 1px solid var(--neutral-90);
+}
+.pricing-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 15px;
+  color: var(--neutral-20);
+}
+.pricing-features li svg {
+  width: 20px;
+  height: 20px;
+  color: var(--success-40);
+  flex-shrink: 0;
+}
+.pricing-cta {
+  display: block;
+  background: var(--primary-60);
+  color: #fff;
+  padding: 18px 32px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.pricing-cta:hover {
+  background: var(--primary-50);
+  transform: scale(1.02);
+}
+.pricing-guarantee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--neutral-40);
+}
+.pricing-guarantee svg {
+  width: 18px;
+  height: 18px;
+  color: var(--success-40);
+}
+
+/* ─── FAQ Section ─── */
+.faq {
+  padding: 80px 24px;
+  background: var(--surface-container);
+}
+.faq-list {
+  max-width: 700px;
+  margin: 48px auto 0;
+}
+.faq-item {
+  border-bottom: 1px solid var(--neutral-90);
+}
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--neutral-15);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+.faq-question:hover { color: var(--primary-60); }
+.faq-question svg {
+  width: 20px;
+  height: 20px;
+  color: var(--neutral-40);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.faq-item.open .faq-question svg {
+  transform: rotate(180deg);
+  color: var(--primary-60);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+.faq-answer p {
+  padding-bottom: 20px;
+  font-size: 14px;
+  color: var(--neutral-40);
+  line-height: 1.7;
+}
+.faq-item.open .faq-answer {
+  max-height: 300px;
+}
+
+/* ─── Final CTA Section ─── */
+.final-cta {
+  padding: 100px 24px;
+  background: linear-gradient(135deg, var(--primary-60) 0%, var(--primary-50) 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.final-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.final-cta-content {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.final-cta h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.final-cta p {
+  font-size: 18px;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 32px;
+}
+.final-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  color: var(--primary-60);
+  padding: 18px 36px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.final-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+}
+.final-cta-btn svg { width: 20px; height: 20px; }
+
+/* ─── Footer ─── */
+.footer {
+  background: var(--neutral-15);
+  padding: 32px 24px;
+  text-align: center;
+}
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--primary-60);
+  margin-bottom: 16px;
+}
+.footer-logo svg { width: 28px; height: 28px; }
+.footer p {
+  font-size: 13px;
+  color: var(--neutral-50);
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+.footer-links a {
+  font-size: 13px;
+  color: var(--neutral-50);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--primary-60); }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .hero { padding: 60px 20px; }
+  .hero-stats { gap: 32px; }
+  .stat-value { font-size: 28px; }
+  .section-inner { padding: 0 4px; }
+  .journey-timeline { grid-template-columns: 1fr; }
+  .pricing-card { padding: 28px; }
+  .pricing-amount { font-size: 44px; }
+  .header-cta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M8 12L20 28L32 12" stroke="#FE6100" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      voomp
+    </a>
+    <a href="#comprar" class="header-cta">Quero Começar</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      Jornada Guiada de 20 Dias
+    </div>
+    <h1>Transforme seu LinkedIn em uma <span>máquina de oportunidades</span></h1>
+    <p class="hero-sub">Pare de postar sem estratégia. Um plano diário personalizado para construir autoridade, criar conexões relevantes e atrair as oportunidades certas.</p>
+    <a href="#comprar" class="hero-cta">
+      Começar Agora
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-value">20</div>
+        <div class="stat-label">Dias de jornada</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">6</div>
+        <div class="stat-label">Pilares trabalhados</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">∞</div>
+        <div class="stat-label">Acesso vitalício</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="problem">
+  <div class="section-inner">
+    <div class="section-label">O Problema</div>
+    <h2 class="section-title">Você sabe que precisa estar no LinkedIn, mas...</h2>
+    <div class="problem-list">
+      <div class="problem-item">
+        <div class="problem-icon">🤷</div>
+        <div class="problem-text">
+          <h3>Não sabe o que publicar</h3>
+          <p>Fica olhando para a tela em branco, sem ideias de conteúdo que façam sentido para sua carreira.</p>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">👥</div>
+        <div class="problem-text">
+          <h3>Conexões sem propósito</h3>
+          <p>Aceita todo mundo, mas não sabe como iniciar conversas ou construir relacionamentos profissionais.</p>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">🎭</div>
+        <div class="problem-text">
+          <h3>Medo de parecer artificial</h3>
+          <p>Não quer virar "coach de LinkedIn" nem parecer forçado tentando vender sua imagem.</p>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">📉</div>
+        <div class="problem-text">
+          <h3>Perfil invisível</h3>
+          <p>Seu perfil existe, mas ninguém encontra. Recrutadores e oportunidades passam sem te ver.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Solution -->
+<section class="solution">
+  <div class="section-inner">
+    <div class="section-label">A Solução</div>
+    <h2 class="section-title">Uma inteligência que transforma seu objetivo em ações diárias</h2>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <div class="solution-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Diagnóstico Personalizado</h3>
+        <p>Entendemos seu cargo atual, área desejada, objetivos e competências para criar um plano que faz sentido para você.</p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Ações Diárias Claras</h3>
+        <p>Todo dia você sabe exatamente o que fazer, por que isso ajuda no seu objetivo e como executar em poucos minutos.</p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Networking Estratégico</h3>
+        <p>Sugestões de quem conhecer e qual contexto usar para iniciar conexões, evitando mensagens genéricas.</p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3>Copiloto de Conteúdo</h3>
+        <p>Transformamos suas experiências reais em posts e comentários no seu tom, sem inventar histórias.</p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        </div>
+        <h3>Curadoria de Referências</h3>
+        <p>Sugerimos profissionais, empresas e conteúdos relevantes para sua área com explicação do porquê acompanhar.</p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+        </div>
+        <h3>Aprendizado Contínuo</h3>
+        <p>Usamos os sinais das suas ações para ajustar recomendações e evoluir junto com você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Journey -->
+<section class="journey">
+  <div class="section-inner">
+    <div class="section-label">A Jornada</div>
+    <h2 class="section-title">20 dias para transformar seu posicionamento</h2>
+    <div class="journey-timeline">
+      <div class="journey-week">
+        <div class="week-number">Semana 1</div>
+        <div class="week-title">Fundação</div>
+        <ul class="week-items">
+          <li>Defina seu posicionamento</li>
+          <li>Ajuste título e Sobre</li>
+          <li>Escolha seus temas de autoridade</li>
+          <li>Encontre 10 referências</li>
+          <li>Siga empresas estratégicas</li>
+        </ul>
+      </div>
+      <div class="journey-week">
+        <div class="week-number">Semana 2</div>
+        <div class="week-title">Presença</div>
+        <ul class="week-items">
+          <li>Faça comentários úteis</li>
+          <li>Publique seu primeiro aprendizado</li>
+          <li>Mostre um problema que resolveu</li>
+          <li>Revise suas experiências</li>
+        </ul>
+      </div>
+      <div class="journey-week">
+        <div class="week-number">Semana 3</div>
+        <div class="week-title">Conexões</div>
+        <ul class="week-items">
+          <li>Reconecte-se com 5 pessoas</li>
+          <li>Crie conexões estratégicas</li>
+          <li>Compartilhe uma opinião</li>
+          <li>Analise uma vaga</li>
+          <li>Aprenda uma competência</li>
+        </ul>
+      </div>
+      <div class="journey-week">
+        <div class="week-number">Semana 4</div>
+        <div class="week-title">Autoridade</div>
+        <ul class="week-items">
+          <li>Publique um case completo</li>
+          <li>Interaja com recrutadores</li>
+          <li>Peça uma recomendação</li>
+          <li>Revise os sinais</li>
+          <li>Defina sua rotina contínua</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section class="benefits">
+  <div class="section-inner">
+    <div class="section-label">Resultados</div>
+    <h2 class="section-title">O que você conquista em 20 dias</h2>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="benefit-icon">🎯</div>
+        <h3>Posicionamento Claro</h3>
+        <p>O mercado vai entender exatamente o que você faz e quais problemas resolve.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🔍</div>
+        <h3>Visibilidade Aumentada</h3>
+        <p>Mais visitas no perfil, aparições em buscas e convites para conversas.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🤝</div>
+        <h3>Rede Estratégica</h3>
+        <p>Conexões que fazem sentido para sua carreira, não apenas números.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">📝</div>
+        <h3>Conteúdo Autêntico</h3>
+        <p>Capacidade de produzir conteúdo relevante sem parecer forçado.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">💼</div>
+        <h3>Oportunidades Reais</h3>
+        <p>Contatos de recrutadores, convites e portas abertas para o próximo passo.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🔄</div>
+        <h3>Sistema Sustentável</h3>
+        <p>Uma rotina que você consegue manter além dos 20 dias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="comprar">
+  <div class="section-inner">
+    <div style="text-align: center;">
+      <div class="section-label">Investimento</div>
+      <h2 class="section-title">Comece sua transformação agora</h2>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-badge">🔥 Oferta de Lançamento</div>
+      <div class="pricing-name">Mentoria LinkedIn 20 Dias</div>
+      <div class="pricing-desc">Acesso completo à jornada guiada</div>
+      <div class="pricing-original">De R$ 497</div>
+      <div class="pricing-value">
+        <span class="pricing-currency">R$</span>
+        <span class="pricing-amount">197</span>
+      </div>
+      <div class="pricing-period">ou 12x de R$ 19,42</div>
+      <ul class="pricing-features">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+          Jornada completa de 20 dias
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+          Diagnóstico personalizado com IA
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+          Copiloto de conteúdo
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+          Curadoria de referências
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+          Templates de mensagens e posts
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+          Acesso vitalício
+        </li>
+      </ul>
+      <a href="#" class="pricing-cta">Quero Transformar Meu LinkedIn</a>
+      <div class="pricing-guarantee">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        7 dias de garantia incondicional
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="section-inner">
+    <div style="text-align: center;">
+      <div class="section-label">Dúvidas</div>
+      <h2 class="section-title">Perguntas frequentes</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          Preciso ter experiência com LinkedIn?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Não. A jornada foi pensada para qualquer pessoa que queira usar o LinkedIn de forma estratégica, desde quem está começando até quem já usa mas não vê resultados.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Quanto tempo preciso dedicar por dia?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>As ações diárias foram desenhadas para serem executadas em 15 a 30 minutos. Não exigimos horas de dedicação — o objetivo é criar uma rotina sustentável.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Funciona para qualquer área profissional?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Sim. A inteligência adapta as ações, referências e conteúdos para a área e o objetivo específico de cada pessoa. O diagnóstico inicial garante essa personalização.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          E se eu não conseguir seguir todos os dias?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Sem problema. O acesso é vitalício e você pode fazer a jornada no seu ritmo. Pular um dia não zera seu progresso — a rotina se adapta à sua disponibilidade.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Vou receber conteúdos prontos para copiar?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Não exatamente. A IA ajuda a transformar suas experiências reais em conteúdo, mas sempre pede contexto antes de sugerir. O resultado é autêntico, não genérico.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Como funciona a garantia?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Se nos primeiros 7 dias você perceber que o produto não é para você, basta solicitar o reembolso. Devolvemos 100% do valor sem questionamentos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta">
+  <div class="final-cta-content">
+    <h2>Sua próxima oportunidade está esperando por você</h2>
+    <p>Em 20 dias, seu LinkedIn pode ser uma ferramenta poderosa de posicionamento profissional. Comece agora.</p>
+    <a href="#comprar" class="final-cta-btn">
+      Quero Começar Minha Jornada
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-logo">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M8 12L20 28L32 12" stroke="#FE6100" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    voomp
+  </div>
+  <p>© 2024 Voomp. Todos os direitos reservados.</p>
+  <div class="footer-links">
+    <a href="#">Termos de Uso</a>
+    <a href="#">Política de Privacidade</a>
+    <a href="#">Contato</a>
+  </div>
+</footer>
+
+<script>
+// FAQ Accordion
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    // Toggle current
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
