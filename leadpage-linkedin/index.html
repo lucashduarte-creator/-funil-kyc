@@ -145,5 +145,147 @@ h1 {
 })(window, document, "script", Date.now());
 </script>
 
+<!-- MODAL DE PESQUISA EXIT INTENT - TESTE -->
+<script>
+(function() {
+  var PESQUISA_ID = 'pesquisa-exit-intent-v1';
+  var WEBHOOK_URL = 'SEU_WEBHOOK_N8N_AQUI';
+  
+  // Para teste: não verifica localStorage, sempre mostra
+  // Em produção, descomentar a linha abaixo:
+  // if (localStorage.getItem('pesquisa_' + PESQUISA_ID + '_respondida')) { return; }
+  
+  // Para teste: usar ID e email fictícios
+  var sellerId = 'teste-256112';
+  var sellerEmail = 'teste@voomp.com.br';
+  
+  var style = document.createElement('style');
+  style.textContent = '.pesquisa-modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:999999;padding:20px;box-sizing:border-box}.pesquisa-modal{background:#1a1a2e;border-radius:16px;width:100%;max-width:500px;overflow:hidden;position:relative}.pesquisa-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.1);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;z-index:10;transition:background 0.2s}.pesquisa-close:hover{background:rgba(255,255,255,0.2)}.pesquisa-content{padding:40px 30px 30px}.pesquisa-icon{font-size:48px;margin-bottom:20px;text-align:center}.pesquisa-title{font-size:22px;font-weight:700;color:#fff;margin:0 0 12px 0;line-height:1.3;text-align:center}.pesquisa-description{font-size:15px;color:rgba(255,255,255,0.8);line-height:1.6;margin-bottom:24px;text-align:center}.pesquisa-feature-box{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.3);border-radius:12px;padding:16px;margin-bottom:24px;text-align:center}.pesquisa-feature-name{font-size:18px;font-weight:700;color:#a78bfa;margin:0}.pesquisa-options{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}.pesquisa-option{display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.1);border-radius:10px;cursor:pointer;transition:all 0.2s}.pesquisa-option:hover{background:rgba(255,255,255,0.08);border-color:rgba(167,139,250,0.3)}.pesquisa-option.selected{background:rgba(167,139,250,0.15);border-color:#a78bfa}.pesquisa-option input{display:none}.pesquisa-radio{width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}.pesquisa-option.selected .pesquisa-radio{border-color:#a78bfa;background:#a78bfa}.pesquisa-radio-inner{width:8px;height:8px;background:#1a1a2e;border-radius:50%;opacity:0;transition:opacity 0.2s}.pesquisa-option.selected .pesquisa-radio-inner{opacity:1}.pesquisa-option-text{color:#fff;font-size:15px}.pesquisa-option-icon{font-size:18px;margin-right:4px}.pesquisa-submit{width:100%;padding:14px 24px;background:linear-gradient(135deg,#a78bfa 0%,#8b5cf6 100%);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;opacity:0.5;pointer-events:none}.pesquisa-submit.active{opacity:1;pointer-events:auto}.pesquisa-submit.active:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(167,139,250,0.4)}.pesquisa-footer{padding:16px 30px;border-top:1px solid rgba(255,255,255,0.1);background:rgba(0,0,0,0.2)}.pesquisa-checkbox-container{display:flex;align-items:center;gap:8px;cursor:pointer}.pesquisa-checkbox{width:16px;height:16px;cursor:pointer;accent-color:#a78bfa}.pesquisa-checkbox-label{font-size:13px;color:rgba(255,255,255,0.6);cursor:pointer}@media(max-width:480px){.pesquisa-modal{max-width:100%}.pesquisa-content{padding:30px 20px 20px}.pesquisa-title{font-size:20px}.pesquisa-footer{padding:14px 20px}}';
+  document.head.appendChild(style);
+  
+  var overlay = document.createElement('div');
+  overlay.className = 'pesquisa-modal-overlay';
+  overlay.id = 'pesquisa-modal-overlay';
+  
+  var selectedOption = null;
+  
+  function render() {
+    overlay.innerHTML = '<div class="pesquisa-modal">' +
+      '<button class="pesquisa-close" id="pesquisa-close">&times;</button>' +
+      '<div class="pesquisa-content">' +
+        '<div class="pesquisa-icon">💡</div>' +
+        '<h2 class="pesquisa-title">Queremos sua opinião!</h2>' +
+        '<p class="pesquisa-description">Evite que seus compradores saiam do checkout sem você ter a chance de converter.</p>' +
+        '<div class="pesquisa-feature-box">' +
+          '<p class="pesquisa-feature-name">🚪 Exit Intent</p>' +
+        '</div>' +
+        '<p class="pesquisa-description">Você gostaria de ter essa funcionalidade?</p>' +
+        '<div class="pesquisa-options">' +
+          '<label class="pesquisa-option" data-value="sim_quero_muito">' +
+            '<input type="radio" name="pesquisa" value="sim_quero_muito">' +
+            '<div class="pesquisa-radio"><div class="pesquisa-radio-inner"></div></div>' +
+            '<span class="pesquisa-option-icon">✅</span>' +
+            '<span class="pesquisa-option-text">Sim, quero muito!</span>' +
+          '</label>' +
+          '<label class="pesquisa-option" data-value="talvez_saber_mais">' +
+            '<input type="radio" name="pesquisa" value="talvez_saber_mais">' +
+            '<div class="pesquisa-radio"><div class="pesquisa-radio-inner"></div></div>' +
+            '<span class="pesquisa-option-icon">🤔</span>' +
+            '<span class="pesquisa-option-text">Talvez, quero saber mais</span>' +
+          '</label>' +
+          '<label class="pesquisa-option" data-value="nao_tenho_interesse">' +
+            '<input type="radio" name="pesquisa" value="nao_tenho_interesse">' +
+            '<div class="pesquisa-radio"><div class="pesquisa-radio-inner"></div></div>' +
+            '<span class="pesquisa-option-icon">❌</span>' +
+            '<span class="pesquisa-option-text">Não tenho interesse</span>' +
+          '</label>' +
+        '</div>' +
+        '<button class="pesquisa-submit" id="pesquisa-submit">Enviar resposta</button>' +
+      '</div>' +
+      '<div class="pesquisa-footer">' +
+        '<label class="pesquisa-checkbox-container">' +
+          '<input type="checkbox" class="pesquisa-checkbox" id="pesquisa-dont-show">' +
+          '<span class="pesquisa-checkbox-label">Não perguntar novamente</span>' +
+        '</label>' +
+      '</div>' +
+    '</div>';
+    
+    document.getElementById('pesquisa-close').onclick = closeModal;
+    
+    var options = overlay.querySelectorAll('.pesquisa-option');
+    var submitBtn = document.getElementById('pesquisa-submit');
+    
+    for (var i = 0; i < options.length; i++) {
+      options[i].onclick = function() {
+        for (var j = 0; j < options.length; j++) {
+          options[j].classList.remove('selected');
+        }
+        this.classList.add('selected');
+        selectedOption = this.getAttribute('data-value');
+        submitBtn.classList.add('active');
+      };
+    }
+    
+    submitBtn.onclick = function() {
+      if (!selectedOption) return;
+      
+      var data = {
+        seller_id: sellerId,
+        email: sellerEmail,
+        resposta: selectedOption,
+        feature: 'exit_intent',
+        data_resposta: new Date().toISOString(),
+        url: window.location.href
+      };
+      
+      // Log para teste
+      console.log('Resposta da pesquisa:', data);
+      
+      if (WEBHOOK_URL && WEBHOOK_URL !== 'SEU_WEBHOOK_N8N_AQUI') {
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', WEBHOOK_URL, true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.send(JSON.stringify(data));
+      }
+      
+      localStorage.setItem('pesquisa_' + PESQUISA_ID + '_respondida', 'true');
+      localStorage.setItem('pesquisa_' + PESQUISA_ID + '_resposta', selectedOption);
+      
+      overlay.innerHTML = '<div class="pesquisa-modal">' +
+        '<div class="pesquisa-content" style="text-align:center;padding:50px 30px;">' +
+          '<div class="pesquisa-icon">🙏</div>' +
+          '<h2 class="pesquisa-title">Obrigado pelo feedback!</h2>' +
+          '<p class="pesquisa-description">Sua opinião é muito importante para nós.</p>' +
+          '<button class="pesquisa-submit active" onclick="document.getElementById(\'pesquisa-modal-overlay\').remove()" style="margin-top:20px;">Fechar</button>' +
+        '</div>' +
+      '</div>';
+      
+      setTimeout(function() {
+        var el = document.getElementById('pesquisa-modal-overlay');
+        if (el) el.remove();
+      }, 3000);
+    };
+  }
+  
+  function closeModal() {
+    var checkbox = document.getElementById('pesquisa-dont-show');
+    if (checkbox && checkbox.checked) {
+      localStorage.setItem('pesquisa_' + PESQUISA_ID + '_respondida', 'true');
+    }
+    overlay.remove();
+    style.remove();
+  }
+  
+  overlay.onclick = function(e) {
+    if (e.target === overlay) {
+      closeModal();
+    }
+  };
+  
+  document.body.appendChild(overlay);
+  render();
+})();
+</script>
+
 </body>
 </html>
