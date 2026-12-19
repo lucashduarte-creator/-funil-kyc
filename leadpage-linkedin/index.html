@@ -145,144 +145,196 @@ h1 {
 })(window, document, "script", Date.now());
 </script>
 
-<!-- MODAL DE PESQUISA EXIT INTENT - TESTE -->
+<!-- WIDGET DE PESQUISA EXIT INTENT - ESTILO CHAT BUBBLE -->
 <script>
 (function() {
   var PESQUISA_ID = 'pesquisa-exit-intent-v1';
   var WEBHOOK_URL = 'SEU_WEBHOOK_N8N_AQUI';
   
-  // Para teste: não verifica localStorage, sempre mostra
-  // Em produção, descomentar a linha abaixo:
-  // if (localStorage.getItem('pesquisa_' + PESQUISA_ID + '_respondida')) { return; }
+  // Verifica se já respondeu - não mostra mais
+  if (localStorage.getItem('pesquisa_' + PESQUISA_ID + '_respondida')) {
+    return;
+  }
   
-  // Para teste: usar ID e email fictícios
+  // Para TESTE: usar dados fictícios (em produção, pegar do localStorage.user)
   var sellerId = 'teste-256112';
   var sellerEmail = 'teste@voomp.com.br';
+  var sellerName = 'Usuário Teste';
+  
+  /* Em PRODUÇÃO, descomentar este bloco:
+  var sellerId = null;
+  var sellerEmail = null;
+  var sellerName = null;
+  try {
+    var user = localStorage.getItem('user');
+    if (user) {
+      var userData = JSON.parse(user);
+      sellerId = userData.id || userData.seller_id || userData.userId;
+      sellerEmail = userData.email || '';
+      sellerName = userData.name || userData.nome || '';
+    }
+  } catch (e) {}
+  
+  if (!sellerId) {
+    return;
+  }
+  */
   
   var style = document.createElement('style');
-  style.textContent = '.pesquisa-modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:999999;padding:20px;box-sizing:border-box}.pesquisa-modal{background:#1a1a2e;border-radius:16px;width:100%;max-width:500px;overflow:hidden;position:relative}.pesquisa-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.1);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;z-index:10;transition:background 0.2s}.pesquisa-close:hover{background:rgba(255,255,255,0.2)}.pesquisa-content{padding:40px 30px 30px}.pesquisa-icon{font-size:48px;margin-bottom:20px;text-align:center}.pesquisa-title{font-size:22px;font-weight:700;color:#fff;margin:0 0 12px 0;line-height:1.3;text-align:center}.pesquisa-description{font-size:15px;color:rgba(255,255,255,0.8);line-height:1.6;margin-bottom:24px;text-align:center}.pesquisa-feature-box{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.3);border-radius:12px;padding:16px;margin-bottom:24px;text-align:center}.pesquisa-feature-name{font-size:18px;font-weight:700;color:#a78bfa;margin:0}.pesquisa-options{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}.pesquisa-option{display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.1);border-radius:10px;cursor:pointer;transition:all 0.2s}.pesquisa-option:hover{background:rgba(255,255,255,0.08);border-color:rgba(167,139,250,0.3)}.pesquisa-option.selected{background:rgba(167,139,250,0.15);border-color:#a78bfa}.pesquisa-option input{display:none}.pesquisa-radio{width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}.pesquisa-option.selected .pesquisa-radio{border-color:#a78bfa;background:#a78bfa}.pesquisa-radio-inner{width:8px;height:8px;background:#1a1a2e;border-radius:50%;opacity:0;transition:opacity 0.2s}.pesquisa-option.selected .pesquisa-radio-inner{opacity:1}.pesquisa-option-text{color:#fff;font-size:15px}.pesquisa-option-icon{font-size:18px;margin-right:4px}.pesquisa-submit{width:100%;padding:14px 24px;background:linear-gradient(135deg,#a78bfa 0%,#8b5cf6 100%);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;opacity:0.5;pointer-events:none}.pesquisa-submit.active{opacity:1;pointer-events:auto}.pesquisa-submit.active:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(167,139,250,0.4)}.pesquisa-footer{padding:16px 30px;border-top:1px solid rgba(255,255,255,0.1);background:rgba(0,0,0,0.2)}.pesquisa-checkbox-container{display:flex;align-items:center;gap:8px;cursor:pointer}.pesquisa-checkbox{width:16px;height:16px;cursor:pointer;accent-color:#a78bfa}.pesquisa-checkbox-label{font-size:13px;color:rgba(255,255,255,0.6);cursor:pointer}@media(max-width:480px){.pesquisa-modal{max-width:100%}.pesquisa-content{padding:30px 20px 20px}.pesquisa-title{font-size:20px}.pesquisa-footer{padding:14px 20px}}';
+  style.textContent = '\
+    .voomp-widget-container{position:fixed;bottom:24px;right:24px;z-index:999999;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}\
+    .voomp-widget-trigger{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#a78bfa 0%,#8b5cf6 100%);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(139,92,246,0.4);transition:all 0.3s}\
+    .voomp-widget-trigger:hover{transform:scale(1.05);box-shadow:0 6px 25px rgba(139,92,246,0.5)}\
+    .voomp-widget-trigger svg{width:28px;height:28px;color:#fff}\
+    .voomp-widget-badge{position:absolute;top:-2px;right:-2px;width:18px;height:18px;background:#ef4444;border-radius:50%;border:2px solid #fff;animation:voomp-pulse 2s infinite}\
+    @keyframes voomp-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}\
+    .voomp-widget-popup{position:absolute;bottom:70px;right:0;width:320px;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,0.15);overflow:hidden;opacity:0;transform:translateY(10px) scale(0.95);transition:all 0.3s;pointer-events:none}\
+    .voomp-widget-popup.active{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}\
+    .voomp-widget-header{background:linear-gradient(135deg,#a78bfa 0%,#8b5cf6 100%);padding:20px;color:#fff;position:relative}\
+    .voomp-widget-header-title{font-size:16px;font-weight:700;margin:0 0 4px 0}\
+    .voomp-widget-header-subtitle{font-size:13px;opacity:0.9;margin:0}\
+    .voomp-widget-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.2);border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;transition:background 0.2s}\
+    .voomp-widget-close:hover{background:rgba(255,255,255,0.3)}\
+    .voomp-widget-body{padding:20px}\
+    .voomp-widget-feature{background:#f8f7ff;border:1px solid #e9e5ff;border-radius:12px;padding:16px;margin-bottom:16px;text-align:center}\
+    .voomp-widget-feature-icon{font-size:32px;margin-bottom:8px}\
+    .voomp-widget-feature-name{font-size:15px;font-weight:700;color:#1a1a2e;margin:0}\
+    .voomp-widget-feature-desc{font-size:13px;color:#666;margin:8px 0 0 0;line-height:1.4}\
+    .voomp-widget-question{font-size:14px;color:#333;margin-bottom:16px;text-align:center;font-weight:500}\
+    .voomp-widget-buttons{display:flex;gap:10px}\
+    .voomp-widget-btn{flex:1;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;border:none}\
+    .voomp-widget-btn-yes{background:linear-gradient(135deg,#a78bfa 0%,#8b5cf6 100%);color:#fff}\
+    .voomp-widget-btn-yes:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(139,92,246,0.3)}\
+    .voomp-widget-btn-no{background:#f3f4f6;color:#666}\
+    .voomp-widget-btn-no:hover{background:#e5e7eb}\
+    .voomp-widget-success{text-align:center;padding:30px 20px}\
+    .voomp-widget-success-icon{font-size:48px;margin-bottom:12px}\
+    .voomp-widget-success-title{font-size:16px;font-weight:700;color:#1a1a2e;margin:0 0 8px 0}\
+    .voomp-widget-success-text{font-size:13px;color:#666;margin:0;line-height:1.5}\
+    @media(max-width:400px){.voomp-widget-popup{width:calc(100vw - 48px);right:0}}\
+  ';
   document.head.appendChild(style);
   
-  var overlay = document.createElement('div');
-  overlay.className = 'pesquisa-modal-overlay';
-  overlay.id = 'pesquisa-modal-overlay';
+  // Container principal
+  var container = document.createElement('div');
+  container.className = 'voomp-widget-container';
+  container.id = 'voomp-widget-container';
   
-  var selectedOption = null;
+  var isOpen = false;
   
   function render() {
-    overlay.innerHTML = '<div class="pesquisa-modal">' +
-      '<button class="pesquisa-close" id="pesquisa-close">&times;</button>' +
-      '<div class="pesquisa-content">' +
-        '<div class="pesquisa-icon">💡</div>' +
-        '<h2 class="pesquisa-title">Queremos sua opinião!</h2>' +
-        '<p class="pesquisa-description">Evite que seus compradores saiam do checkout sem você ter a chance de converter.</p>' +
-        '<div class="pesquisa-feature-box">' +
-          '<p class="pesquisa-feature-name">🚪 Exit Intent</p>' +
-        '</div>' +
-        '<p class="pesquisa-description">Você gostaria de ter essa funcionalidade?</p>' +
-        '<div class="pesquisa-options">' +
-          '<label class="pesquisa-option" data-value="sim_quero_muito">' +
-            '<input type="radio" name="pesquisa" value="sim_quero_muito">' +
-            '<div class="pesquisa-radio"><div class="pesquisa-radio-inner"></div></div>' +
-            '<span class="pesquisa-option-icon">✅</span>' +
-            '<span class="pesquisa-option-text">Sim, quero muito!</span>' +
-          '</label>' +
-          '<label class="pesquisa-option" data-value="talvez_saber_mais">' +
-            '<input type="radio" name="pesquisa" value="talvez_saber_mais">' +
-            '<div class="pesquisa-radio"><div class="pesquisa-radio-inner"></div></div>' +
-            '<span class="pesquisa-option-icon">🤔</span>' +
-            '<span class="pesquisa-option-text">Talvez, quero saber mais</span>' +
-          '</label>' +
-          '<label class="pesquisa-option" data-value="nao_tenho_interesse">' +
-            '<input type="radio" name="pesquisa" value="nao_tenho_interesse">' +
-            '<div class="pesquisa-radio"><div class="pesquisa-radio-inner"></div></div>' +
-            '<span class="pesquisa-option-icon">❌</span>' +
-            '<span class="pesquisa-option-text">Não tenho interesse</span>' +
-          '</label>' +
-        '</div>' +
-        '<button class="pesquisa-submit" id="pesquisa-submit">Enviar resposta</button>' +
-      '</div>' +
-      '<div class="pesquisa-footer">' +
-        '<label class="pesquisa-checkbox-container">' +
-          '<input type="checkbox" class="pesquisa-checkbox" id="pesquisa-dont-show">' +
-          '<span class="pesquisa-checkbox-label">Não perguntar novamente</span>' +
-        '</label>' +
-      '</div>' +
-    '</div>';
+    container.innerHTML = '\
+      <div class="voomp-widget-popup" id="voomp-widget-popup">\
+        <div class="voomp-widget-header">\
+          <button class="voomp-widget-close" id="voomp-widget-close">&times;</button>\
+          <p class="voomp-widget-header-title">💡 Nova funcionalidade</p>\
+          <p class="voomp-widget-header-subtitle">Queremos sua opinião!</p>\
+        </div>\
+        <div class="voomp-widget-body">\
+          <div class="voomp-widget-feature">\
+            <div class="voomp-widget-feature-icon">🚪</div>\
+            <p class="voomp-widget-feature-name">Exit Intent</p>\
+            <p class="voomp-widget-feature-desc">Evite que seus compradores saiam do checkout sem você ter a chance de converter.</p>\
+          </div>\
+          <p class="voomp-widget-question">Você teria interesse nessa funcionalidade?</p>\
+          <div class="voomp-widget-buttons">\
+            <button class="voomp-widget-btn voomp-widget-btn-yes" id="voomp-btn-yes">Sim, quero!</button>\
+            <button class="voomp-widget-btn voomp-widget-btn-no" id="voomp-btn-no">Agora não</button>\
+          </div>\
+        </div>\
+      </div>\
+      <button class="voomp-widget-trigger" id="voomp-widget-trigger">\
+        <span class="voomp-widget-badge"></span>\
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>\
+      </button>\
+    ';
     
-    document.getElementById('pesquisa-close').onclick = closeModal;
+    var trigger = document.getElementById('voomp-widget-trigger');
+    var popup = document.getElementById('voomp-widget-popup');
+    var closeBtn = document.getElementById('voomp-widget-close');
+    var btnYes = document.getElementById('voomp-btn-yes');
+    var btnNo = document.getElementById('voomp-btn-no');
     
-    var options = overlay.querySelectorAll('.pesquisa-option');
-    var submitBtn = document.getElementById('pesquisa-submit');
-    
-    for (var i = 0; i < options.length; i++) {
-      options[i].onclick = function() {
-        for (var j = 0; j < options.length; j++) {
-          options[j].classList.remove('selected');
-        }
-        this.classList.add('selected');
-        selectedOption = this.getAttribute('data-value');
-        submitBtn.classList.add('active');
-      };
-    }
-    
-    submitBtn.onclick = function() {
-      if (!selectedOption) return;
-      
-      var data = {
-        seller_id: sellerId,
-        email: sellerEmail,
-        resposta: selectedOption,
-        feature: 'exit_intent',
-        data_resposta: new Date().toISOString(),
-        url: window.location.href
-      };
-      
-      // Log para teste
-      console.log('Resposta da pesquisa:', data);
-      
-      if (WEBHOOK_URL && WEBHOOK_URL !== 'SEU_WEBHOOK_N8N_AQUI') {
-        var xhr = new XMLHttpRequest();
-        xhr.open('POST', WEBHOOK_URL, true);
-        xhr.setRequestHeader('Content-Type', 'application/json');
-        xhr.send(JSON.stringify(data));
+    trigger.onclick = function() {
+      isOpen = !isOpen;
+      if (isOpen) {
+        popup.classList.add('active');
+      } else {
+        popup.classList.remove('active');
       }
-      
-      localStorage.setItem('pesquisa_' + PESQUISA_ID + '_respondida', 'true');
-      localStorage.setItem('pesquisa_' + PESQUISA_ID + '_resposta', selectedOption);
-      
-      overlay.innerHTML = '<div class="pesquisa-modal">' +
-        '<div class="pesquisa-content" style="text-align:center;padding:50px 30px;">' +
-          '<div class="pesquisa-icon">🙏</div>' +
-          '<h2 class="pesquisa-title">Obrigado pelo feedback!</h2>' +
-          '<p class="pesquisa-description">Sua opinião é muito importante para nós.</p>' +
-          '<button class="pesquisa-submit active" onclick="document.getElementById(\'pesquisa-modal-overlay\').remove()" style="margin-top:20px;">Fechar</button>' +
-        '</div>' +
-      '</div>';
-      
-      setTimeout(function() {
-        var el = document.getElementById('pesquisa-modal-overlay');
-        if (el) el.remove();
-      }, 3000);
+    };
+    
+    closeBtn.onclick = function() {
+      isOpen = false;
+      popup.classList.remove('active');
+    };
+    
+    btnYes.onclick = function() {
+      enviarResposta('sim_tenho_interesse');
+    };
+    
+    btnNo.onclick = function() {
+      enviarResposta('agora_nao');
     };
   }
   
-  function closeModal() {
-    var checkbox = document.getElementById('pesquisa-dont-show');
-    if (checkbox && checkbox.checked) {
-      localStorage.setItem('pesquisa_' + PESQUISA_ID + '_respondida', 'true');
+  function enviarResposta(resposta) {
+    var data = {
+      seller_id: sellerId,
+      email: sellerEmail,
+      nome: sellerName,
+      resposta: resposta,
+      feature: 'exit_intent',
+      data_resposta: new Date().toISOString(),
+      url: window.location.href
+    };
+    
+    // Log para debug
+    console.log('Pesquisa Exit Intent - Resposta:', data);
+    
+    // Envia para webhook se configurado
+    if (WEBHOOK_URL && WEBHOOK_URL !== 'SEU_WEBHOOK_N8N_AQUI') {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', WEBHOOK_URL, true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.send(JSON.stringify(data));
     }
-    overlay.remove();
-    style.remove();
+    
+    // Marca como respondido - não mostra mais
+    localStorage.setItem('pesquisa_' + PESQUISA_ID + '_respondida', 'true');
+    localStorage.setItem('pesquisa_' + PESQUISA_ID + '_resposta', resposta);
+    
+    // Mostra mensagem de sucesso
+    mostrarSucesso(resposta);
   }
   
-  overlay.onclick = function(e) {
-    if (e.target === overlay) {
-      closeModal();
-    }
-  };
+  function mostrarSucesso(resposta) {
+    var popup = document.getElementById('voomp-widget-popup');
+    var mensagem = resposta === 'sim_tenho_interesse' 
+      ? 'Entraremos em contato quando a funcionalidade estiver disponível.'
+      : 'Tudo bem! Obrigado pelo feedback.';
+    
+    popup.innerHTML = '\
+      <div class="voomp-widget-success">\
+        <div class="voomp-widget-success-icon">✅</div>\
+        <p class="voomp-widget-success-title">Sua opção foi registrada!</p>\
+        <p class="voomp-widget-success-text">' + mensagem + '</p>\
+      </div>\
+    ';
+    
+    // Remove o widget após 3 segundos
+    setTimeout(function() {
+      container.style.transition = 'opacity 0.3s, transform 0.3s';
+      container.style.opacity = '0';
+      container.style.transform = 'translateY(20px)';
+      setTimeout(function() {
+        container.remove();
+        style.remove();
+      }, 300);
+    }, 3000);
+  }
   
-  document.body.appendChild(overlay);
+  document.body.appendChild(container);
   render();
 })();
 </script>
